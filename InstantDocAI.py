@@ -1,6 +1,7 @@
 # To install required packages:
 # pip install streamlit PyMuPDF python-docx pandas requests
 
+import os
 import streamlit as st
 import fitz  # PyMuPDF
 import docx  # python-docx
@@ -29,8 +30,12 @@ if "current_chat_id" not in st.session_state:
 if "analysis_running" not in st.session_state:
     st.session_state.analysis_running = False
 
-# Set the API key directly in the session state (hidden from users)
-st.session_state.api_key = "DdEAPJjPQMEah3pi78cg2aKX9QrptFnI"
+# Read the API key from Streamlit secrets or the environment.
+# Never hard-code a real key in this public repository.
+try:
+    st.session_state.api_key = st.secrets["MISTRAL_API_KEY"]
+except Exception:
+    st.session_state.api_key = os.getenv("MISTRAL_API_KEY", "")
 st.session_state.api_provider = "Mistral AI"
 
 # App header

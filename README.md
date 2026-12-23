@@ -65,22 +65,21 @@ Experience the application at [ai-doc-reader.streamlit.app](https://ai-doc-reade
     ```
 2. **Install Dependencies**
     - Requires Python 3.9+.
-    - Install common dependencies (exact requirements file not detected, but typical packages are):
+    - Install the dependencies from `requirements.txt`:
       ```bash
-      pip install streamlit langchain openai
+      pip install -r requirements.txt
       ```
-3. **Configure OpenAI API Key**
+3. **Configure Mistral API Key**
     - Obtain your API key from [mistral.ai](https://console.mistral.ai/api-keys).
     - Set it as an environment variable:
       ```bash
-      export mistral_API_KEY='your-api-key'
+      export MISTRAL_API_KEY="your-key-here"
       ```
 
 4. **Run the Application**
     ```bash
-    streamlit run app.py
+    streamlit run InstantDocAI.py
     ```
-    *(Replace `app.py` with the main script name if different.)*
 
 ## 📄 Usage
 
